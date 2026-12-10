@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>তথ্য যাচাই — বাংলা ফ্যাক্ট-চেক সহায়ক টুল</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #16202a;
+      --muted: #556270;
+      --primary: #0f5c4c;
+      --primary-dark: #093d32;
+      --accent: #e8f3f0;
+      --warn-bg: #fff6e5;
+      --warn-border: #e09f1f;
+      --border: #dde3ea;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 22px 20px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.96rem;
+      opacity: 0.92;
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .box h2 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+    }
+
+    textarea, input[type="text"], select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #c6d0da;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--text);
+      background: #fff;
+      margin-bottom: 12px;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .alert-box {
+      display: none;
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 6px;
+      font-size: 0.92rem;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--accent);
+      color: var(--primary-dark);
+      border: 1px solid #b8d8d0;
+    }
+
+    .check-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #fafbfd;
+    }
+
+    .check-item p {
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.96rem;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.92rem;
+    }
+
+    .radio-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 500;
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+
+    .fact-card {
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: var(--accent);
+      color: var(--primary-dark);
+    }
+
+    .card-claim {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card-meta {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .disclaimer {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      header, .no-print, .disclaimer { display: none; }
+      .box, .fact-card { border: 1px solid #ccc; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>তথ্য যাচাই</h1>
+      <p>গুজব নয়, প্রমাণ ও সূত্র দিয়ে ধাপে ধাপে তথ্য যাচাই করার সহায়ক টুল</p>
+    </header>
+
+    <div class="box no-print">
+      <h2>১. যাচাইয়ের জন্য দাবি বা শিরোনাম লিখুন</h2>
+      <label for="claimInput">ভাইরাল পোস্ট, খবর বা দাবি</label>
+      <textarea id="claimInput" placeholder="যেমন: আজ রাত ১২টা থেকে সব কিছু বন্ধ হয়ে যাবে—এমন কোনো দাবি এখানে লিখুন..."></textarea>
+
+      <div id="riskAlert" class="alert-box"></div>
+
+      <div class="quick-links">
+        <button type="button" class="btn btn-secondary" onclick="searchGoogle()">গুগলে খুঁজুন</button>
+        <button type="button" class="btn btn-secondary" onclick="searchNews()">সংবাদে খুঁজুন</button>
+      </div>
+    </div>
+
+    <div class="box no-print">
+      <h2>২. ৫ ধাপের যাচাই চেকলিস্ট</h2>
+
+      <div class="check-item">
+        <p>১. দাবি বা খবরটির মূল উৎস বা প্রথম প্রকাশকারী কি স্পষ্ট?</p>
+        <div class="radio-group">
+          <label><input type="radio" name="q1" value="হ্যাঁ"> হ্যাঁ</label>
+          <label><input type="radio" name="q1" value="না"> না</label>
+          <label><input type="radio" name="q1" value="নিশ্চিত নয়"> নিশ্চিত নয়</label>
+        </div>
+      </div>
+
+      <div class="check-item">
+        <p>২. ঘটনাটির তারিখ ও সময় কি বর্তমান ও সঠিক (পুরোনো ঘটনা নয় তো)?</p>
+        <div class="radio-group">
+          <label><input type="radio" name="q2" value="হ্যাঁ"> হ্যাঁ</label>
+          <label><input type="radio" name="q2" value="না"> না</label>
+          <label><input type="radio" name="q2" value="নিশ্চিত নয়"> নিশ্চিত নয়</label>
+        </div>
+      </div>
+
+      <div class="check-item">
+        <p>৩. নির্ভরযোগ্য মূলধারার সংবাদমাধ্যম বা সরকারি সূত্রে এর সমর্থন আছে?</p>
+        <div class="radio-group">
+          <label><input type="radio" name="q3" value="হ্যাঁ"> হ্যাঁ</label>
+          <label><input type="radio" name="q3" value="না"> না</label>
+          <label><input type="radio" name="q3" value="নিশ্চিত নয়"> নিশ্চিত নয়</label>
+        </div>
+      </div>
+
+      <div class="check-item">
+        <p>৪. সাথে থাকা ছবি বা ভিডিও কি আসল ও সঠিক প্রসঙ্গের?</p>
+        <div class="radio-group">
+          <label><input type="radio" name="q4" value="হ্যাঁ"> হ্যাঁ</label>
+          <label><input type="radio" name="q4" value="না"> না</label>
+          <label><input type="radio" name="q4" value="নিশ্চিত নয়"> নিশ্চিত নয়</label>
+        </div>
+      </div>
+
+      <div class="check-item">
+        <p>৫. লেখায় কি অতি আবেগী, উসকানিমূলক বা "দ্রুত শেয়ার করুন" ধরনের চাপ নেই?</p>
+        <div class="radio-group">
+          <label><input type="radio" name="q5" value="হ্যাঁ"> হ্যাঁ</label>
+          <label><input type="radio" name="q5" value="না"> না</label>
+          <label><input type="radio" name="q5" value="নিশ্চিত নয়"> নিশ্চিত নয়</label>
+        </div>
+      </div>
+
+      <label for="verdictSelect">আপনার যাচাইয়ের সিদ্ধান্ত</label>
+      <select id="verdictSelect">
+        <option value="অপ্রমাণিত">অপ্রমাণিত</option>
+        <option value="সত্য">সত্য</option>
+        <option value="বিভ্রান্তিকর">বিভ্রান্তিকর</option>
+        <option value="ভুয়া / গুজব">ভুয়া / গুজব</option>
+      </select>
+
+      <label for="noteInput">সংক্ষিপ্ত ব্যাখ্যা বা প্রমাণ/সূত্রের লিংক</label>
+      <input type="text" id="noteInput" placeholder="যেমন: সংশ্লিষ্ট সরকারি বিজ্ঞপ্তি বা সংবাদ লিংক / সংক্ষিপ্ত নোট">
+
+      <button type="button" class="btn btn-primary" onclick="generateCard()">ফ্যাক্ট-চেক কার্ড তৈরি করুন</button>
+    </div>
+
+    <div class="box">
+      <h2>৩. ফ্যাক্ট-চেক সারসংক্ষেপ কার্ড</h2>
+      <div id="cardPreview" class="fact-card">
+        <span class="badge" id="cardBadge">অপ্রমাণিত</span>
+        <div class="card-claim" id="cardClaim">এখানে আপনার যাচাইকৃত দাবি ও সারসংক্ষেপ দেখা যাবে।</div>
+        <div id="cardNote">দাবি লিখে চেকলিস্ট পূরণ করে কার্ড তৈরি করুন।</div>
+        <div class="card-meta" id="cardMeta">তথ্য যাচাই সহায়ক টুল • GitHub প্রোটোটাইপ</div>
+      </div>
+
+      <div class="quick-links no-print" style="margin-top: 14px;">
+        <button type="button" class="btn btn-secondary" onclick="window.print()">প্রিন্ট / PDF হিসেবে সেভ করুন</button>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      দ্রষ্টব্য: এটি ব্যবহারকারীর নিজস্ব যাচাই ও সূত্রের ভিত্তিতে নোট ও কার্ড তৈরির একটি সহায়ক টুল।
+    </p>
+  </div>
+
+  <script>
+    const claimInput = document.getElementById('claimInput');
+    const riskAlert = document.getElementById('riskAlert');
+
+    const riskyWords = ['শেয়ার করুন', 'দ্রুত ছড়িয়ে দিন', 'গোপন', 'ব্রেকিং', 'অবিশ্বাস্য', 'সাবধান', 'ভাইরাল'];
+
+    claimInput.addEventListener('input', () => {
+      const text = claimInput.value.trim();
+      if (!text) {
+        riskAlert.style.display = 'none';
+        return;
+      }
+      const found = riskyWords.filter(w => text.includes(w));
+      if (found.length > 0) {
+        riskAlert.style.display = 'block';
+        riskAlert.innerHTML = '<strong>সতর্ক সংকেত:</strong> লেখায় "' + found.join('", "') + '" ধরনের শব্দ পাওয়া গেছে। উৎস ও তারিখ ভালোভাবে যাচাই করুন।';
+      } else {
+        riskAlert.style.display = 'block';
+        riskAlert.innerHTML = '<strong>পরামর্শ:</strong> মূল উৎস, প্রকাশের সময় এবং নির্ভরযোগ্য প্রমাণ মিলিয়ে নিচের চেকলিস্ট পূরণ করুন।';
+      }
+    });
+
+    function getQuery() {
+      return encodeURIComponent(claimInput.value.trim() || 'বাংলাদেশ তথ্য যাচাই');
+    }
+
+    function searchGoogle() {
+      window.open('https://www.google.com/search?q=' + getQuery(), '_blank');
+    }
+
+    function searchNews() {
+      window.open('https://news.google.com/search?q=' + getQuery() + '&hl=bn&gl=BD&ceid=BD:bn', '_blank');
+    }
+
+    function generateCard() {
+      const claim = claimInput.value.trim() || 'কোনো দাবি উল্লেখ করা হয়নি';
+      const verdict = document.getElementById('verdictSelect').value;
+      const note = document.getElementById('noteInput').value.trim() || 'প্রমাণ ও সূত্রের বিবরণ যুক্ত করা হয়নি।';
+
+      const answers = [];
+      for (let i = 1; i <= 5; i++) {
+        const checked = document.querySelector('input[name="q' + i + '"]:checked');
+        answers.push('প্রশ্ন ' + i + ': ' + (checked ? checked.value : 'উত্তর নেই'));
+      }
+
+      document.getElementById('cardBadge').textContent = verdict;
+      document.getElementById('cardClaim').textContent = claim;
+      document.getElementById('cardNote').innerHTML =
+        '<p style="margin-bottom:8px;"><strong>ব্যাখ্যা/সূত্র:</strong> ' + escapeHtml(note) + '</p>' +
+        '<p style="font-size:0.88rem;color:#556270;">' + answers.join(' | ') + '</p>';
+
+      const now = new Date().toLocaleDateString('bn-BD');
+      document.getElementById('cardMeta').textContent = 'তারিখ: ' + now + ' • তথ্য যাচাই সহায়ক টুল';
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
