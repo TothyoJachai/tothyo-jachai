@@ -7,156 +7,226 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <div id="bgWatermark" class="bg-watermark"></div>
+  <style>
+    :root {
+      --primary: #0b4f3c;
+      --primary-dark: #063125;
+      --gold: #d4af37;
+      --bg: #f1f5f4;
+      --surface: rgba(255, 255, 255, 0.96);
+      --text: #10201b;
+      --muted: #4b5e58;
+      --border: #d5e0dc;
+    }
 
-  <div class="wrapper">
-    <header class="topbar">
-      <div class="brand-left">
-        <div class="brand-logo-box">
-          <img id="headerLogoImg" alt="তথ্য যাচাই লোগো" />
-        </div>
-        <div class="brand-title">
-          <h1>তথ্য যাচাই</h1>
-          <div class="tagline">সত্যের সন্ধানে বাংলাদেশ • হাইব্রিড ফ্যাক্ট-চেক সিস্টেম</div>
-        </div>
-      </div>
-      <div class="hybrid-badges">
-        <span class="badge-pill">৭০% AI Bot অনুসন্ধান ও বিশ্লেষণ</span>
-        <span class="badge-pill">৩০% মানব পর্যালোচনা ও নিশ্চিতকরণ</span>
-      </div>
-    </header>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <section class="panel">
-      <div class="panel-header">
-        <h2>১. দাবি, স্ক্রিনশট ও উৎস অনুসন্ধান (AI Bot + সার্চ ইঞ্জিন)</h2>
-        <span class="step-tag">ধাপ ১ • ৭০% AI বিশ্লেষণ</span>
-      </div>
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
 
-      <label for="claimInput">ভাইরাল পোস্টের লেখা, শিরোনাম বা দাবি</label>
-      <textarea id="claimInput" placeholder="যে পোস্ট বা সংবাদের সত্যতা যাচাই করতে চান তার মূল লেখা বা শিরোনাম এখানে লিখুন..."></textarea>
+    .bg-watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(82vw, 680px);
+      height: min(82vw, 680px);
+      opacity: 0.065;
+      pointer-events: none;
+      z-index: 0;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+    }
 
-      <label>পোস্ট বা সংবাদের স্ক্রিনশট / ছবি আপলোড করুন</label>
-      <div class="upload-zone">
-        <label for="evidenceImage" class="upload-label">স্ক্রিনশট বা ছবি নির্বাচন করুন</label>
-        <input type="file" id="evidenceImage" accept="image/*" />
-        <div style="font-size:0.86rem;color:#4b5e58;">ফেসবুক পোস্ট, নিউজ কার্ড বা ভাইরাল ছবির স্ক্রিনশট আপলোড করে রিভার্স সার্চ ও ফটোকার্ডে যুক্ত করুন</div>
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
 
-        <div id="imagePreviewBox" class="preview-box">
-          <img id="previewImg" alt="আপলোডকৃত স্ক্রিনশট" />
-          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-            <button type="button" id="lensBtn" class="btn btn-gold">Google Lens-এ ছবিটি খুঁজুন (কবে ও কোথায় প্রথম এসেছে)</button>
-            <button type="button" id="clearImgBtn" class="btn btn-danger">ছবি সরান</button>
-          </div>
-        </div>
-      </div>
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 20px 24px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 12px 30px rgba(6, 49, 37, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
 
-      <label>সব সোশ্যাল সাইট ও সার্চ ইঞ্জিনে এই তথ্যটি কোথায়, কবে ও কীভাবে ছড়িয়েছে খুঁজুন:</label>
-      <div class="search-grid">
-        <button type="button" class="btn btn-outline" data-platform="google">Google Web</button>
-        <button type="button" class="btn btn-outline" data-platform="news">Google News</button>
-        <button type="button" class="btn btn-outline" data-platform="facebook">Facebook পোস্ট</button>
-        <button type="button" class="btn btn-outline" data-platform="youtube">YouTube ভিডিও</button>
-        <button type="button" class="btn btn-outline" data-platform="x">X (Twitter)</button>
-        <button type="button" class="btn btn-outline" data-platform="tiktok">TikTok</button>
-        <button type="button" class="btn btn-outline" data-platform="instagram">Instagram</button>
-        <button type="button" id="searchAllBtn" class="btn btn-primary">সব প্ল্যাটফর্মে একসাথে খুঁজুন</button>
-      </div>
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
 
-      <div class="two-col">
-        <div>
-          <label for="firstSeenInfo">তথ্যটি প্রথম কোথায় ও কবে পাওয়া গেছে (উৎস ও তারিখ)</label>
-          <input type="text" id="firstSeenInfo" placeholder="যেমন: ১২ মার্চ ২০২৫-এ প্রথম অমুক পেজে বা সংবাদে প্রকাশিত" />
-        </div>
-        <div>
-          <label for="howSpreadInfo">কীভাবে ছড়ানো হয়েছে (প্রেক্ষাপট)</label>
-          <input type="text" id="howSpreadInfo" placeholder="যেমন: পুরোনো ভিডিও বর্তমান ঘটনা বলে প্রচার করা হয়েছে" />
-        </div>
-      </div>
+    .brand-logo-box {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 3px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
 
-      <label>যেসব সোর্সে AI Bot তথ্য খুঁজেছে (সোর্সের নাম, লিংক/বিবরণ ও তথ্য পাওয়া গেছে কি না)</label>
-      <div id="sourcesContainer">
-        <div class="source-row">
-          <input type="text" class="src-name" placeholder="সোর্সের নাম (যেমন: প্রথম আলো / সরকারি ওয়েবসাইট / বিবিসি বাংলা)" />
-          <input type="text" class="src-note" placeholder="তারিখ বা সংক্ষিপ্ত সূত্র (ঐচ্ছিক)" />
-          <select class="src-status">
-            <option value="তথ্য পাওয়া গেছে">তথ্য পাওয়া গেছে</option>
-            <option value="তথ্য পাওয়া যায়নি">তথ্য পাওয়া যায়নি</option>
-          </select>
-          <button type="button" class="btn btn-danger remove-src-btn">মুছুন</button>
-        </div>
-      </div>
+    .brand-logo-box img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+    }
 
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-        <button type="button" id="addSourceBtn" class="btn btn-outline">+ আরও সোর্স যোগ করুন</button>
-        <button type="button" id="runAiBtn" class="btn btn-primary">AI Bot দিয়ে তথ্য যাচাই করুন (৭০%)</button>
-      </div>
+    .brand-title h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+    }
 
-      <div id="aiReportBox" class="ai-report">
-        <strong>AI Bot অনুসন্ধান রিপোর্ট:</strong> দাবি, সোর্স ও প্রাপ্ত তথ্য দিয়ে <em>“AI Bot দিয়ে তথ্য যাচাই করুন”</em> বাটনে চাপ দিলে বিস্তারিত বিশ্লেষণ ও প্রাথমিক সিদ্ধান্ত তৈরি হবে।
-      </div>
-    </section>
+    .brand-title .tagline {
+      color: #f3d779;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
 
-    <section class="panel">
-      <div class="panel-header">
-        <h2>২. মানব পর্যালোচনা ও চূড়ান্ত ফটোকার্ড নিশ্চিতকরণ</h2>
-        <span class="step-tag">ধাপ ২ • ৩০% মানব নিশ্চিতকরণ</span>
-      </div>
+    .hybrid-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+    }
 
-      <div class="check-card">
-        <p>১. সোশ্যাল মিডিয়া ও সংবাদমাধ্যমে তথ্যটির মূল উৎস ও প্রকাশের তারিখ নিশ্চিত হওয়া গেছে?</p>
-        <div class="radio-inline">
-          <label><input type="radio" name="q1" value="হ্যাঁ"> হ্যাঁ</label>
-          <label><input type="radio" name="q1" value="না"> না</label>
-          <label><input type="radio" name="q1" value="আংশিক"> আংশিক</label>
-        </div>
-      </div>
+    .badge-pill {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
 
-      <div class="check-card">
-        <p>২. আপলোডকৃত স্ক্রিনশট/ছবি ও লেখা কি কোনোভাবে বিকৃত বা পুরোনো ঘটনার সাথে মেলানো হয়েছে?</p>
-        <div class="radio-inline">
-          <label><input type="radio" name="q2" value="হ্যাঁ (বিকৃত/পুরোনো)"> হ্যাঁ (বিকৃত/পুরোনো)</label>
-          <label><input type="radio" name="q2" value="না (আসল)"> না (আসল)</label>
-          <label><input type="radio" name="q2" value="যাচাই চলমান"> যাচাই চলমান</label>
-        </div>
-      </div>
+    @media (max-width: 680px) {
+      .hybrid-badges {
+        align-items: flex-start;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
 
-      <div class="two-col">
-        <div>
-          <label for="finalVerdict">চূড়ান্ত ফ্যাক্ট-চেক সিদ্ধান্ত</label>
-          <select id="finalVerdict">
-            <option value="সত্য">সত্য</option>
-            <option value="ভুয়া / গুজব">ভুয়া / গুজব</option>
-            <option value="বিভ্রান্তিকর">বিভ্রান্তিকর</option>
-            <option value="অপ্রমাণিত">অপ্রমাণিত</option>
-          </select>
-        </div>
-        <div>
-          <label for="verifierName">নিশ্চিতকারীর নাম (ফটোকার্ডে যুক্ত হবে)</label>
-          <input type="text" id="verifierName" placeholder="যিনি যাচাই নিশ্চিত করছেন তাঁর নাম লিখুন" />
-        </div>
-      </div>
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(16, 32, 27, 0.04);
+      backdrop-filter: blur(4px);
+    }
 
-      <label for="finalSummary">চূড়ান্ত যাচাইকৃত বিস্তারিত সারসংক্ষেপ (কোথায়, কবে ও কীভাবে এলো)</label>
-      <textarea id="finalSummary" placeholder="যেমন: অনুসন্ধানে দেখা যায় ছবিটি ২০২৩ সালের ভিন্ন একটি ঘটনার; সাম্প্রতিক দাবির সপক্ষে কোনো নির্ভরযোগ্য সূত্রে তথ্য পাওয়া যায়নি।"></textarea>
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e6eeeb;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button type="button" id="renderCardBtn" class="btn btn-primary">ফটোকার্ড তৈরি করুন</button>
-        <button type="button" id="downloadCardBtn" class="btn btn-gold">ফটোকার্ড ডাউনলোড (PNG)</button>
-      </div>
+    .panel-header h2 {
+      font-size: 1.18rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
 
-      <div class="canvas-area">
-        <canvas id="factCanvas" width="1000" height="1220"></canvas>
-      </div>
-    </section>
+    .step-tag {
+      background: #e5f3ee;
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
 
-    <footer>
-      তথ্য যাচাই — সত্যের সন্ধানে বাংলাদেশ • ৭০% AI Bot ও ৩০% মানব নিশ্চিতকরণ ভিত্তিক ফ্যাক্ট-চেকিং প্ল্যাটফর্ম
-    </footer>
-  </div>
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: #162b24;
+    }
 
-  <script src="app.js"></script>
-</body>
-</html>
+    textarea, input[type="text"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c3d2cd;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    textarea:focus, input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(11, 79, 60, 0.12);
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .upload-zone {
+      border: 2px dashed #9fb8b0;
+      border-radius: 12px;
+      padding: 16px;
+      background: #f8fbfa;
+      text-align: center;
+      margin-bottom: 14px;
+      transition: 0.2s;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--primary);
+      background: #f0f8f5;
+    }
+
+    .upload-zone input[type="file"] {
+      display: none;
+    }
+
+    .upload-label {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    
